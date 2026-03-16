@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur de Tarif</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px;
+      width: 380px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: #3b82f6;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    .resultat {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f0f7ff;
+      display: none;
+    }
+
+    .resultat .total {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .resultat .categorie {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .petit { background: #dcfce7; color: #166534; }
+    .moyen { background: #fef3c7; color: #92400e; }
+    .gros  { background: #fee2e2; color: #991b1b; }
+
+    .erreur {
+      margin-top: 24px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.9rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Calculateur de Tarif</h1>
+
+    <label for="heures">Nombre d'heures</label>
+    <input type="number" id="heures" placeholder="Ex: 8" min="0" step="0.5">
+
+    <label for="tarif">Tarif horaire (EUR)</label>
+    <input type="number" id="tarif" placeholder="Ex: 50" min="0" step="0.01">
+
+    <button id="btn-calculer">Calculer</button>
+
+    <div class="resultat" id="resultat">
+      <div class="total" id="total"></div>
+      <div class="categorie" id="categorie"></div>
+    </div>
+
+    <div class="erreur" id="erreur">Merci de remplir les deux champs avec des valeurs positives.</div>
+  </div>
+
+  <script>
+    let btnCalculer = document.getElementById("btn-calculer");
+    let champHeures = document.getElementById("heures");
+    let champTarif = document.getElementById("tarif");
+    let resultatDiv = document.getElementById("resultat");
+    let totalDiv = document.getElementById("total");
+    let categorieDiv = document.getElementById("categorie");
+    let erreurDiv = document.getElementById("erreur");
+
+    btnCalculer.addEventListener("click", function () {
+      let heures = parseFloat(champHeures.value);
+      let tarif = parseFloat(champTarif.value);
+
+      // Validation
+      if (isNaN(heures) || isNaN(tarif) || heures <= 0 || tarif <= 0) {
+        erreurDiv.style.display = "block";
+        resultatDiv.style.display = "none";
+        return;
+      }
+
+      erreurDiv.style.display = "none";
+
+      let total = heures * tarif;
+
+      totalDiv.textContent = total.toFixed(2) + " EUR";
+
+      // Catégorie selon le montant
+      if (total < 500) {
+        categorieDiv.textContent = "Petit projet";
+        categorieDiv.className = "categorie petit";
+      } else if (total < 2000) {
+        categorieDiv.textContent = "Projet moyen";
+        categorieDiv.className = "categorie moyen";
+      } else {
+        categorieDiv.textContent = "Gros projet";
+        categorieDiv.className = "categorie gros";
+      }
+
+      resultatDiv.style.display = "block";
+    });
+  </script>
+</body>
+</html>
